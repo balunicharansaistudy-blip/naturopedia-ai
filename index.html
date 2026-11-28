@@ -1,75 +1,306 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#176b52">
 <title>Naturopedia AI</title>
+
 <style>
-:root{--green:#176b52;--mint:#eaf5ef;--ink:#19342c;--muted:#6b7c75;--line:#e2ebe6;--paper:#f7faf8}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}
-header{background:linear-gradient(135deg,#145b47,#238568);color:white;padding:22px 18px 25px;border-radius:0 0 24px 24px}
-.top{display:flex;justify-content:space-between;align-items:center}.brand{font-weight:800;font-size:22px;letter-spacing:-.5px}.tag{font-size:12px;opacity:.88;margin-top:3px}
-.pill{border:1px solid #ffffff66;border-radius:30px;padding:7px 11px;font-size:12px}
-main{max-width:760px;margin:auto;padding:18px 15px 95px}.hello{font-size:21px;font-weight:750;margin:3px 0 5px}.sub{color:var(--muted);font-size:13px}
-.search{margin:17px 0;background:white;border:1px solid var(--line);border-radius:14px;padding:13px;color:#87958e}
-.section{font-size:17px;font-weight:750;margin:23px 0 12px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-.card{background:white;border:1px solid var(--line);border-radius:17px;padding:15px;min-height:115px;cursor:pointer;text-align:left;color:inherit}
-.card:active{transform:scale(.985)}.emoji{font-size:25px}.ct{font-weight:700;margin-top:8px}.cd{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.4}
-.banner{background:var(--mint);border-radius:17px;padding:16px;margin-top:17px}.banner strong{display:block;margin-bottom:5px}.banner p{font-size:13px;color:#49665b;margin:0;line-height:1.5}
-.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:16px;margin:12px 0}
-button,.btn{background:var(--green);color:white;border:0;border-radius:12px;padding:11px 14px;font-weight:650;cursor:pointer}
-.secondary{background:var(--mint);color:var(--green)}input,textarea,select{width:100%;border:1px solid var(--line);border-radius:11px;padding:12px;font:inherit;margin:7px 0 12px;background:white;color:var(--ink)}
-textarea{min-height:105px;resize:vertical}.muted{color:var(--muted);font-size:13px;line-height:1.5}
-.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.item{padding:13px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
-nav{position:fixed;bottom:0;left:0;right:0;background:#ffffffef;backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 3px calc(8px + env(safe-area-inset-bottom));z-index:5}
-nav button{background:transparent;color:var(--muted);padding:6px 3px;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:52px}
-nav button.active{color:var(--green);font-weight:800}nav span{font-size:19px}
-.hidden{display:none}.tagline{font-size:12px;color:var(--muted)}.option{display:block;padding:10px;border:1px solid var(--line);border-radius:10px;margin:7px 0;cursor:pointer}
-@media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
+:root{
+  --g:#176b52;--m:#eaf5ef;--bg:#f5f8f6;
+  --ink:#19342c;--muted:#687b73;--line:#dfe9e3;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,Arial}
+.shell{max-width:950px;margin:auto;padding-bottom:85px}
+header{background:linear-gradient(120deg,#12533f,#258667);color:white;padding:19px}
+.brand{font-size:23px;font-weight:850}
+.tag{font-size:12px}
+main{padding:15px}
+.page{display:none}
+.page.active{display:block}
+.title{font-size:23px;font-weight:800}
+.st{font-size:17px;font-weight:800;margin:20px 0 10px}
+.muted{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card,.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:14px;margin:9px 0}
+.tile{text-align:left;min-height:105px;color:var(--ink);cursor:pointer}
+.tile b{display:block}
+.emoji{font-size:25px}
+.tile small{color:var(--muted)}
+button{font:inherit;cursor:pointer}
+.btn{border:0;background:var(--g);color:white;border-radius:10px;padding:10px 13px;font-weight:700}
+.secondary{background:var(--m);color:var(--g)}
+.light{background:#f1f5f2;color:var(--ink)}
+input,textarea,select{
+ width:100%;border:1px solid var(--line);border-radius:10px;
+ padding:12px;margin:6px 0 10px;font:inherit;background:white;color:var(--ink)
+}
+textarea{min-height:100px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tabs{display:flex;gap:7px;overflow:auto;margin:12px 0}
+.tabs button{white-space:nowrap;border:1px solid var(--line);border-radius:22px;padding:8px 12px;background:white}
+.pill{font-size:11px;background:var(--m);color:var(--g);padding:4px 9px;border-radius:20px}
+.banner{background:var(--m);border-radius:14px;padding:14px;margin:13px 0}
+.banner p{margin:4px 0;font-size:13px}
+.visual{min-height:125px;border-radius:15px;background:linear-gradient(135deg,#eaf5ef,#d3eddf);display:grid;place-items:center;font-size:65px;margin:12px 0}
+.option{display:block;border:1px solid var(--line);border-radius:10px;padding:10px;margin:7px 0}
+.option input{width:auto}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fffffff2;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:7px 2px calc(7px + env(safe-area-inset-bottom));z-index:5}
+nav button{border:0;background:none;color:var(--muted);font-size:10px;display:flex;flex-direction:column;align-items:center}
+nav span{font-size:19px}
+nav .active{color:var(--g);font-weight:800}
+.hidden{display:none!important}
+.chat{height:230px;overflow:auto;background:#f8faf8;padding:9px;border:1px solid var(--line);border-radius:12px}
+.bubble{padding:9px 11px;border-radius:12px;margin:6px 0;background:var(--m);font-size:13px;white-space:pre-wrap}
+.user{background:#eaf0ff;margin-left:15%}
+.progress{height:8px;background:#e6eee8;border-radius:10px;overflow:hidden}
+.progress i{display:block;height:100%;background:#238568;width:0}
+.item{background:white;border:1px solid var(--line);border-radius:12px;padding:13px;margin:8px 0}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(min-width:650px){
+ .grid{grid-template-columns:repeat(3,1fr)}
+ nav{position:sticky;max-width:950px;margin:auto;border-radius:12px}
+ .shell{padding-bottom:20px}
+}
 </style>
 </head>
+
 <body>
-<header><div class="top"><div><div class="brand">🌿 Naturopedia AI</div><div class="tag">Your Complete BNYS Learning Companion</div></div><div class="pill">Student learning space</div></div></header>
-<main id="app">
-<section id="home">
-<div class="hello">Welcome to your learning space</div><div class="sub">Learn at your own pace. Your journey, your choice.</div>
-<div class="search" onclick="show('learn')">🔎 Search subjects, topics, diagrams and questions</div>
-<div class="section">Explore Naturopedia</div>
-<div class="grid">
-<button class="card" onclick="show('learn')"><div class="emoji">📚</div><div class="ct">Learn</div><div class="cd">Read, watch, listen and explore BNYS subjects</div></button>
-<button class="card" onclick="show('ask')"><div class="emoji">💬</div><div class="ct">Ask AI</div><div class="cd">Ask questions in English, Telugu or Hindi</div></button>
-<button class="card" onclick="show('lab')"><div class="emoji">🧪</div><div class="ct">Practical Lab</div><div class="cd">Demonstrations, procedures and viva practice</div></button>
-<button class="card" onclick="show('exam')"><div class="emoji">📝</div><div class="ct">Exam Centre</div><div class="cd">MCQs, written practice and mock papers</div></button>
-<button class="card" onclick="show('study')"><div class="emoji">🎓</div><div class="ct">My Study</div><div class="cd">Notes, bookmarks and learning progress</div></button>
-<button class="card" onclick="show('profile')"><div class="emoji">⚙️</div><div class="ct">Preferences</div><div class="cd">Language, narration and app settings</div></button>
-</div>
-<div class="banner"><strong>🌱 Learning without pressure</strong><p>Tests are optional. You can learn through lessons, or use the Exam Centre independently—even if you studied from another source.</p></div>
-<div class="section">Your learning, your way</div><div class="panel"><strong>Pick up whenever you're ready</strong><p class="muted">Your syllabus and progress tools will help you keep track without deadlines or compulsory targets.</p><button onclick="show('learn')">Explore subjects</button></div>
+<div class="shell">
+
+<header>
+ <div class="brand">🌿 Naturopedia AI</div>
+ <div class="tag">Your Complete BNYS Learning Companion</div>
+</header>
+
+<main>
+
+<!-- HOME -->
+<section id="home" class="page active">
+ <div class="title">Welcome to your learning space</div>
+ <p class="muted">Learn at your own pace. Your journey, your choice.</p>
+
+ <div class="banner">
+  <b>🌱 Learn without pressure</b>
+  <p>Learn, revise and practise whenever you want. Tests are optional.</p>
+ </div>
+
+ <input id="homesearch" placeholder="🔎 Search subjects and topics..." oninput="searchTopics(this.value)">
+ <div id="searchout"></div>
+
+ <div class="st">Explore Naturopedia</div>
+ <div class="grid">
+  <button class="card tile" onclick="go('learn')"><span class="emoji">📚</span><b>Learn</b><small>Subjects, units and lessons</small></button>
+  <button class="card tile" onclick="go('ask')"><span class="emoji">💬</span><b>Ask AI</b><small>Ask your study doubts</small></button>
+  <button class="card tile" onclick="go('lab')"><span class="emoji">🧪</span><b>Practical Lab</b><small>Practical concepts and viva</small></button>
+  <button class="card tile" onclick="go('exam')"><span class="emoji">📝</span><b>Exam Centre</b><small>Optional practice</small></button>
+  <button class="card tile" onclick="go('study')"><span class="emoji">🎓</span><b>My Study</b><small>Notes and bookmarks</small></button>
+  <button class="card tile" onclick="go('profile')"><span class="emoji">⚙️</span><b>Profile</b><small>Learning preferences</small></button>
+ </div>
+
+ <div class="panel">
+  <b>My learning progress</b>
+  <p id="progressText" class="muted">0 topics completed</p>
+  <div class="progress"><i id="progressBar"></i></div>
+ </div>
 </section>
-<section id="learn" class="hidden"><div class="hello">Learn</div><p class="sub">Explore your BNYS subjects and topics.</p><div class="panel"><strong>Course syllabus</strong><p class="muted">The subject list and units will be added after verifying the applicable CARE College and university curriculum for the 2026–27 batch. We won't label an unverified list as official.</p></div><div class="section">Learning modes</div><div class="grid">
-<div class="card"><div class="emoji">📖</div><div class="ct">Read</div><div class="cd">Simple explanations and key terms</div></div>
-<div class="card"><div class="emoji">🎬</div><div class="ct">Watch</div><div class="cd">Lecturer + realistic 3D animation</div></div>
-<div class="card"><div class="emoji">🎧</div><div class="ct">Listen</div><div class="cd">Male or female narration</div></div>
-<div class="card"><div class="emoji">🫀</div><div class="ct">Diagrams</div><div class="cd">Visuals with clear labels</div></div></div><div class="banner"><strong>Classroom style</strong><p>Friendly, topic-related humour, relatable examples and quick interactions—without distracting from scientific accuracy.</p></div></section>
-<section id="ask" class="hidden"><div class="hello">Ask AI</div><p class="sub">A multilingual study assistant for BNYS learning.</p><div class="panel"><label>Choose language</label><select><option>English</option><option>తెలుగు (Telugu)</option><option>हिन्दी (Hindi)</option></select><label>Your question</label><textarea placeholder="Ask about a BNYS subject or topic..."></textarea><button onclick="alert('The AI tutor will be connected in a later development stage. This prototype does not send your question to an AI service.')">Ask question</button><p class="muted">Prototype preview: live AI responses are not connected yet. Medical and clinical content will be educational and checked against reliable sources.</p></div></section>
-<section id="lab" class="hidden"><div class="hello">Practical Lab</div><p class="sub">Learn practical concepts step by step.</p><div class="panel"><strong>Each practical will include</strong><div class="item">🎯 Aim and learning objectives</div><div class="item">🧰 Apparatus and requirements</div><div class="item">📘 Principle</div><div class="item">🔢 Step-by-step demonstration</div><div class="item">📋 Observations and result</div><div class="item">⚠️ Precautions and viva questions</div><p class="muted">Simulations support learning; they do not replace supervised college practical training or professional instruction.</p></div><button class="secondary" onclick="show('exam')">Go to viva practice</button></section>
-<section id="exam" class="hidden"><div class="hello">Exam Centre</div><p class="sub">Independent practice. No lesson completion required.</p><div class="grid"><button class="card" onclick="mcq()"><div class="emoji">☑️</div><div class="ct">MCQ Practice</div><div class="cd">Basic objective questions</div></button><button class="card" onclick="paper()"><div class="emoji">📄</div><div class="ct">Question Papers</div><div class="cd">University-style practice papers</div></button><button class="card" onclick="written()"><div class="emoji">✍️</div><div class="ct">Written Answers</div><div class="cd">Type in app or write on paper</div></button><button class="card" onclick="alert('Mock examination mode will be added in a later build.')"><div class="emoji">⏱️</div><div class="ct">Mock Exam</div><div class="cd">Timed practice and review</div></button></div><div id="examcontent"></div><p class="muted">Official papers, verified past papers and AI-generated practice papers will be clearly labelled separately.</p></section>
-<section id="study" class="hidden"><div class="hello">My Study</div><p class="sub">Your personal learning space.</p><div class="panel"><strong>My notes</strong><textarea placeholder="Write your own study notes here..."></textarea><button onclick="alert('Saving notes will be enabled when student storage is connected.')">Save note</button></div><div class="panel"><strong>Bookmarks & progress</strong><p class="muted">Save topics and mark them complete whenever you choose. No compulsory targets or streak pressure.</p></div><div class="panel"><strong>Offline materials</strong><p class="muted">Downloadable notes, diagrams and lessons will be added where licensing and storage allow.</p></div></section>
-<section id="profile" class="hidden"><div class="hello">Profile & Preferences</div><div class="panel"><label>Preferred explanation language</label><select><option>English + Telugu</option><option>English + Hindi</option><option>English only</option><option>Telugu</option><option>Hindi</option></select><label>Narration preference</label><select><option>Both male and female voices</option><option>Female voice</option><option>Male voice</option><option>Text only</option></select><label>Student access</label><p class="muted">Browse core learning without signing in. An optional account can later save progress across devices.</p></div><div class="panel"><strong>About Naturopedia AI</strong><p class="muted">A BNYS learning companion. Core learning is planned to be free for students. AI, voice and video features will be designed with sustainable usage limits rather than promising unlimited free generation.</p></div></section>
+
+<!-- LEARN -->
+<section id="learn" class="page">
+ <div class="title">📚 BNYS Learning Centre</div>
+ <p class="muted">Choose your year, subject, unit and topic.</p>
+ <div class="banner">
+  <b>Curriculum note</b>
+  <p>This is an expandable learning framework. Confirm the final subject and unit mapping against your current official university syllabus.</p>
+ </div>
+ <div id="years" class="grid"></div>
+ <div id="subjects"></div>
+ <div id="units"></div>
+ <div id="topics"></div>
+</section>
+
+<!-- LESSON -->
+<section id="lesson" class="page">
+ <button class="btn light" onclick="go('learn')">← Back to Learn</button>
+ <div id="lessonbody"></div>
+</section>
+
+<!-- ASK AI -->
+<section id="ask" class="page">
+ <div class="title">💬 Ask AI Study Assistant</div>
+ <p class="muted">Ask questions about your BNYS subjects.</p>
+ <div class="panel">
+  <select id="chatlang">
+   <option value="English">English</option>
+   <option value="Telugu">Telugu</option>
+   <option value="Hindi">Hindi</option>
+  </select>
+  <div id="chat" class="chat">
+   <div class="bubble">Hello! Welcome to Naturopedia.
+Ask me about Anatomy, Physiology, cells, heart or yoga.</div>
+  </div>
+  <div class="row">
+   <input id="question" placeholder="Type your question..." onkeydown="if(event.key==='Enter')ask()">
+   <button class="btn" onclick="ask()">Send</button>
+  </div>
+  <p class="muted">This version uses sample offline answers. A real AI assistant needs a secure AI backend.</p>
+ </div>
+</section>
+
+<!-- PRACTICAL LAB -->
+<section id="lab" class="page">
+ <div class="title">🧪 Practical Lab</div>
+ <p class="muted">Explore the structure of practical learning.</p>
+ <div class="panel">
+  <span class="pill">Sample practical</span>
+  <h3>Pulse observation – Introduction</h3>
+  <b>Aim</b>
+  <p>Understand pulse and its relationship with the heartbeat.</p>
+  <b>Principle</b>
+  <p>Each heartbeat produces a pressure wave that can be felt in certain arteries.</p>
+  <b>Learning steps</b>
+  <ol>
+   <li>Understand the meaning of pulse.</li>
+   <li>Learn what pulse rate means.</li>
+   <li>Discuss how activity and rest can influence pulse.</li>
+   <li>Record observations under appropriate instructor supervision.</li>
+  </ol>
+  <b>Precautions</b>
+  <p>Follow your instructor's guidance during practical sessions.</p>
+  <button class="btn secondary" onclick="viva()">Start sample viva</button>
+  <div id="vivaout"></div>
+ </div>
+ <div class="panel">
+  <h3>Practical record format</h3>
+  <p>Use this structure when preparing your practical record:</p>
+  <ol>
+   <li>Aim</li><li>Apparatus / Materials</li><li>Principle</li>
+   <li>Procedure</li><li>Observation</li><li>Result</li><li>Precautions</li><li>Viva questions</li>
+  </ol>
+ </div>
+</section>
+
+<!-- EXAM -->
+<section id="exam" class="page">
+ <div class="title">📝 Exam Centre</div>
+ <p class="muted">Independent practice. No lesson completion required.</p>
+ <div class="banner"><b>Your choice matters.</b><p>You can practise here even if you learned the topic outside this app. You are never forced to take a test.</p></div>
+ <div class="grid">
+  <button class="card tile" onclick="mcq()"><span class="emoji">☑️</span><b>MCQ Practice</b><small>Sample objective questions</small></button>
+  <button class="card tile" onclick="paper()"><span class="emoji">📄</span><b>Question Papers</b><small>Practice paper preview</small></button>
+  <button class="card tile" onclick="written()"><span class="emoji">✍️</span><b>Written Practice</b><small>Write your own answer</small></button>
+  <button class="card tile" onclick="mock()"><span class="emoji">⏱️</span><b>Mock Exam</b><small>Optional mini examination</small></button>
+ </div>
+ <div id="examout"></div>
+</section>
+
+<!-- MY STUDY -->
+<section id="study" class="page">
+ <div class="title">🎓 My Study</div>
+ <div class="panel">
+  <h3>Personal notes</h3>
+  <input id="notetitle" placeholder="Note title">
+  <textarea id="notetext" placeholder="Write your notes here..."></textarea>
+  <button class="btn" onclick="saveNote()">Save note</button>
+  <div id="notes"></div>
+ </div>
+ <div class="panel">
+  <h3>⭐ Bookmarks</h3>
+  <div id="bookmarks" class="muted">No bookmarks yet.</div>
+ </div>
+ <div class="panel">
+  <h3>✅ Completed topics</h3>
+  <div id="completed" class="muted">No completed topics yet.</div>
+ </div>
+</section>
+
+<!-- PROFILE -->
+<section id="profile" class="page">
+ <div class="title">⚙️ Profile & Preferences</div>
+ <div class="panel">
+  <label>Learning language</label>
+  <select id="language">
+   <option>English + Telugu</option>
+   <option>English + Hindi</option>
+   <option>English only</option>
+   <option>Telugu</option>
+   <option>Hindi</option>
+  </select>
+  <label>Narration preference</label>
+  <select id="voice">
+   <option>Female voice</option>
+   <option>Male voice</option>
+   <option>Device default</option>
+  </select>
+  <button class="btn" onclick="saveProfile()">Save preferences</button>
+ </div>
+ <div class="panel">
+  <h3>About Naturopedia</h3>
+  <p class="muted">Naturopedia is designed as a student learning companion. Educational content does not replace qualified teaching, supervised practical training or professional medical advice.</p>
+  <p class="muted">This starter version works locally on your device. Live AI, cloud accounts, verified complete syllabus, hosted videos and shared databases require additional services. The goal is to keep student access free; unlimited AI and video services cannot be guaranteed without funding.</p>
+  <button class="btn secondary" onclick="exportData()">Export my study data</button>
+ </div>
+</section>
+
 </main>
+
 <nav>
-<button class="active" data-page="home" onclick="show('home')"><span>⌂</span>Home</button>
-<button data-page="learn" onclick="show('learn')"><span>📚</span>Learn</button>
-<button data-page="ask" onclick="show('ask')"><span>💬</span>Ask AI</button>
-<button data-page="exam" onclick="show('exam')"><span>📝</span>Exam</button>
-<button data-page="study" onclick="show('study')"><span>🎓</span>My Study</button>
+ <button class="active" data-id="home" onclick="go('home')"><span>⌂</span>Home</button>
+ <button data-id="learn" onclick="go('learn')"><span>📚</span>Learn</button>
+ <button data-id="ask" onclick="go('ask')"><span>💬</span>Ask AI</button>
+ <button data-id="lab" onclick="go('lab')"><span>🧪</span>Lab</button>
+ <button data-id="exam" onclick="go('exam')"><span>📝</span>Exam</button>
+ <button data-id="study" onclick="go('study')"><span>🎓</span>Study</button>
 </nav>
+
+<footer>
+ Naturopedia AI · Learn at your own pace 🌿
+</footer>
+</div>
+
 <script>
-function show(id){document.querySelectorAll('main>section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo(0,0)}
-function mcq(){document.getElementById('examcontent').innerHTML='<div class="panel"><strong>Sample MCQ · Biology</strong><p>Which organ pumps blood throughout the human body?</p><label class="option"><input type="radio" name="q" value="A" style="width:auto"> A. Lungs</label><label class="option"><input type="radio" name="q" value="B" style="width:auto"> B. Heart</label><label class="option"><input type="radio" name="q" value="C" style="width:auto"> C. Kidney</label><button onclick="grade()">Check answer</button><p id="feedback" class="muted"></p></div>'}
-function grade(){let v=document.querySelector('input[name=q]:checked');document.getElementById('feedback').textContent=!v?'Choose an answer first.':v.value==='B'?'Correct! The heart pumps blood throughout the body.':'Not quite. Review the function of the heart and try again.'}
-function paper(){document.getElementById('examcontent').innerHTML='<div class="panel"><strong>Practice question paper preview</strong><p class="muted">A subject-wise paper will contain short-answer and long-answer questions, marks and suggested time. This sample is illustrative, not an official university paper.</p><ol><li>Define anatomy. (2 marks)</li><li>Write a short note on body cavities. (5 marks)</li><li>Explain the levels of structural organisation. (10 marks)</li></ol></div>'}
-function written(){document.getElementById('examcontent').innerHTML='<div class="panel"><strong>Written answer practice</strong><p class="muted">You may type your answer here, or use the question paper and write in your notebook.</p><textarea placeholder="Type your answer..."></textarea><button onclick="alert(\'Answer evaluation will be connected in a later development stage.\')">Submit for review</button></div>'}
-</script>
-</body></html>
+/* ---------------------------------
+   SAMPLE BNYS LEARNING FRAMEWORK
+   Verify official curriculum mapping
+   before treating it as final.
+---------------------------------- */
+
+const curriculum = {
+ "First Year":[
+  {name:"Human Anatomy",emoji:"🫀",units:[
+   {name:"Introduction to Anatomy",topics:[
+    {id:"anatomy-intro",title:"What is Anatomy?",en:"Anatomy is the branch of science that studies the structure of the human body and the relationships between its parts.",te:"Anatomy అంటే మానవ శరీర నిర్మాణాన్ని అధ్యయనం చేసే శాస్త్రం. మన శరీరంలో అవయవాలు ఎలా ఉంటాయి, అవి ఒకదానితో మరొకటి ఎలా సంబంధం కలిగి ఉంటాయి అనేది ఇందులో నేర్చుకుంటాం.",hi:"एनाटॉमी मानव शरीर की संरचना और उसके विभिन्न भागों के संबंधों का अध्ययन है।",fun:"Imagine your body is a huge city. Anatomy is the map that helps us understand every building and connection!"},
+    {id:"anatomy-branches",title:"Branches of Anatomy",en:"Anatomy can be studied through different approaches, including gross anatomy, microscopic anatomy, developmental anatomy, regional anatomy and systemic anatomy.",te:"Anatomyని వివిధ పద్ధతుల్లో చదువుతాం. Gross Anatomyలో కంటికి కనిపించే శరీర భాగాలను, Microscopic Anatomyలో microscope ద్వారా కనిపించే నిర్మాణాలను, Developmental Anatomyలో అభివృద్ధి దశలను అధ్యయనం చేస్తాం.",hi:"एनाटॉमी की विभिन्न शाखाएँ हैं, जैसे स्थूल, सूक्ष्म, क्षेत्रीय, प्रणालीगत और विकासात्मक एनाटॉमी।",fun:"Anatomy has different departments—just like a college has different classrooms!"},
+    {id:"anatomical-position",title:"Anatomical Position",en:"Anatomical position is the standard reference position used to describe the location of body structures. The person stands upright, faces forward, keeps the arms by the sides and turns the palms forward.",te:"Anatomical Position అనేది శరీర భాగాల స్థానాలను వివరించడానికి ఉపయోగించే standard position. వ్యక్తి నిటారుగా నిలబడి, ముఖం ముందుకు ఉంచి, చేతులను పక్కన ఉంచి, అరచేతులను ముందుకు చూపిస్తాడు.",hi:"एनाटॉमिकल पोज़िशन शरीर के भागों का स्थान बताने के लिए उपयोग की जाने वाली मानक स्थिति है।",fun:"Think of it as the body's official photo pose—no funny angles allowed!"},
+    {id:"body-planes",title:"Planes of the Body",en:"Body planes are imaginary flat surfaces used to describe sections of the body. Common examples are sagittal, coronal and transverse planes.",te:"Body Planes అనేవి శరీరాన్ని ఊహాత్మకంగా విభజించడానికి ఉపయోగించే imaginary surfaces. ముఖ్యమైనవి Sagittal, Coronal మరియు Transverse planes.",hi:"शरीर के तल काल्पनिक सतहें हैं जिनसे शरीर के भागों का वर्णन किया जाता है।",fun:"Imagine slicing a sandwich in different directions—that helps you picture body planes!"}
+   ]},
+   {name:"Basic Human Structure",topics:[
+    {id:"cell",title:"Introduction to Cells",en:"A cell is the basic structural and functional unit of living organisms. Many human cells contain a cell membrane, cytoplasm and nucleus. Organelles perform specialised functions.",te:"కణం జీవుల నిర్మాణ మరియు క్రియాత్మక ప్రాథమిక యూనిట్. చాలా మానవ కణాల్లో cell membrane, cytoplasm మరియు nucleus ఉంటాయి. ప్రతి భాగం ప్రత్యేకమైన పని చేస్తుంది.",hi:"कोशिका जीवों की मूल संरचनात्मक और क्रियात्मक इकाई है।",fun:"Think of a cell as a tiny city with different departments doing different jobs!"},
+    {id:"tissues",title:"Introduction to Tissues",en:"A tissue is a group of similar cells working together to perform a particular function. The four basic tissue types are epithelial, connective, muscle and nervous tissue.",te:"ఒకే రకమైన పనిని చేసే కణాల సమూహాన్ని Tissue అంటారు. ముఖ్యమైన నాలుగు రకాలు Epithelial, Connective, Muscle మరియు Nervous tissues.",hi:"समान कार्य करने वाली कोशिकाओं के समूह को ऊतक कहते हैं।",fun:"Cells work as a team. A tissue is like a well-organised team!"},
+    {id:"organs",title:"Organs and Organ Systems",en:"An organ is made of different tissues working together. Organ systems contain multiple organs that cooperate to perform major body functions.",te:"వేర్వేరు tissues కలిసి ఒక Organ ఏర్పడుతుంది. అనేక organs కలిసి ఒక Organ Systemగా పనిచేస్తాయి.",hi:"विभिन्न ऊतक मिलकर अंग बनाते हैं और कई अंग मिलकर अंग-तंत्र बनाते हैं।",fun:"A team makes an organ, and many teams together run the whole body!"}
+   ]}
+  ]},
+  {name:"Human Physiology",emoji:"💓",units:[
+   {name:"Introduction to Physiology",topics:[
+    {id:"physiology-intro",title:"What is Physiology?",en:"Physiology is the study of how the body and its parts function. It explains how organs and systems work together to maintain life.",te:"Physiology అంటే మన శరీరం మరియు దాని భాగాలు ఎలా పనిచేస్తాయో అధ్యయనం చేసే శాస్త్రం. అవయవాలు, శరీర వ్యవస్థలు కలిసి ఎలా పనిచేస్తాయో ఇందులో నేర్చుకుంటాం.",hi:"फिज़ियोलॉजी शरीर और उसके भागों के कार्यों का अध्ययन है।",fun:"Anatomy shows us the parts; Physiology explains what those parts are busy doing!"},
+    {id:"homeostasis",title:"Homeostasis",en:"Homeostasis is the process by which the body maintains a relatively stable internal environment despite changes inside or outside the body.",te:"శరీరం బయట లేదా లోపల పరిస్థితులు మారినా, శరీరంలోని అంతర్గత పరిస్థితులను సాధ్యమైనంత స్థిరంగా ఉంచే ప్రక్రియను Homeostasis అంటారు.",hi:"होमियोस्टेसिस शरीर के आंतरिक वातावरण को अपेक्षाकृत स्थिर बनाए रखने की प्रक्रिया है।",fun:"Your body is like a smart manager, constantly balancing many things!"},
+    {id:"pulse",title:"Pulse and Heart Rate",en:"Pulse is the rhythmic expansion of an artery produced by pressure waves from heart contractions. Pulse rate is commonly expressed as beats per minute.",te:"గుండె సంకోచం వల్ల ధమనుల్లో ఏర్పడే ఒత్తిడి తరంగాన్ని Pulse అంటారు. ఒక నిమిషంలో వచ్చే pulse సంఖ్యను Pulse Rate అంటారు.",hi:"हृदय के संकुचन से धमनियों में बनने वाली दबाव तरंग को नाड़ी कहते हैं।",fun:"Your pulse is like a tiny drumbeat from your circulation system!"}
+   ]},
+   {name:"Body Systems",topics:[
+    {id:"circulation",title:"Introduction to Blood Circulation",en:"The circulatory system transports blood, oxygen, nutrients and other substances around the body. The heart, blood and blood vessels are its main components.",te:"Circulatory System రక్తం, oxygen, nutrients వంటి పదార్థాలను శరీరమంతా చేరవేస్తుంది. గుండె, రక్తం మరియు రక్తనాళాలు ఇందులో ముఖ్యమైన భాగాలు.",hi:"रक्त परिसंचरण तंत्र शरीर में रक्त, ऑक्सीजन और पोषक तत्वों का परिवहन करता है।",fun:"Your blood vessels are like roads, and blood is the delivery service!"},
+    {id:"respiration",title:"Introduction to Respiration",en:"The respiratory system supports the exchange of oxygen and carbon dioxide between the body and the environment.",te:"Respiratory System శరీరానికి oxygen అందించడం మరియు carbon dioxide బయటకు పంపడంలో సహాయపడుతుంది.",hi:"श्वसन तंत्र शरीर में ऑक्सीजन और कार्बन डाइऑक्साइड के आदान-प्रदान में मदद करता है।",fun:"Your lungs are working partners that help with every breath!"}
+   ]}
+  ]},
+  {name:"Biochemistry",emoji:"🧬",units:[
+   {name:"Basic Biochemistry",topics:[
+    {id:"biochemistry-intro",title:"Introduction to Biochemistry",en:"Biochemistry studies the chemical substances and processes that occur in living organisms.",te:"జీవులలో ఉండే రసాయన పదార్థాలు మరియు వాటిలో జరిగే chemical processes గురించి చదివే శాస్త్రం Biochemistry.",hi:"बायोकेमिस्ट्री जीवों में पाए जाने वाले रासायनिक पदार्थों और प्रक्रियाओं का अध्ययन है।",fun:"Your body is like a chemistry laboratory that never closes!"},
+    {id:"carbohydrates",title:"Introduction to Carbohydrates",en:"Carbohydrates are biomolecules that commonly serve as an important energy source. They include sugars, starches and fibre.",te:"Carbohydrates అనేవి శరీరానికి శక్తిని అందించే ముఖ్యమైన biomolecules. వీటిలో sugars, starches మరియు fibre ఉంటాయి.",hi:"कार्बोहाइड्रेट महत्वपूर्ण जैव-अणु हैं और ऊर्जा का एक प्रमुख स्रोत हैं।",fun:"Carbohydrates are one of the body's energy suppliers!"}
+   ]}
+  ]},
+  {name:"Other Foundation Subjects",emoji:"📖",units:[
+   {name:"Study Foundations",topics:[
+    {id:"yoga",title:"Introduction to Yoga",en:"Yoga is a traditional discipline involving practices that may include ethical principles, postures, breathing practices, concentration and meditation. Beginners should learn appropriate techniques from qualified instructors.",te:"యోగ అనేది శరీరం, శ్వాస, మనస్సుతో సంబంధం ఉన్న సంప్రదాయ సాధనా విధానం. ఇందులో ఆసనాలు, శ్వాస అభ్యాసాలు, ఏకాగ్రత మరియు ధ్యానం ఉండవచ్చు. ప్రారంభంలో అర్హత కలిగిన ఉపాధ్యాయుల మార్గదర్శకత్వం తీసుకోవాలి.",hi:"योग एक पारंपरिक अनुशासन है जिसमें आसन, श्वास अभ्यास, एकाग्रता और ध्यान शामिल हो सकते हैं।",fun:"Yoga is not a competition to fold yourself like a paperclip!"},
+    {id:"naturopathy-intro",title:"Introduction to Naturopathy",en:"Naturopathy is a system of health care that emphasises natural approaches and lifestyle practices. Students should learn its principles alongside evidence-based health knowledge and appropriate clinical guidance.",te
