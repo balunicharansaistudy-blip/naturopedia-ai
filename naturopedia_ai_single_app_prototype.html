@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#176b52">
+<title>Naturopedia AI</title>
+<style>
+:root{--green:#176b52;--mint:#eaf5ef;--ink:#19342c;--muted:#6b7c75;--line:#e2ebe6;--paper:#f7faf8}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}
+header{background:linear-gradient(135deg,#145b47,#238568);color:white;padding:22px 18px 25px;border-radius:0 0 24px 24px}
+.top{display:flex;justify-content:space-between;align-items:center}.brand{font-weight:800;font-size:22px;letter-spacing:-.5px}.tag{font-size:12px;opacity:.88;margin-top:3px}
+.pill{border:1px solid #ffffff66;border-radius:30px;padding:7px 11px;font-size:12px}
+main{max-width:760px;margin:auto;padding:18px 15px 95px}.hello{font-size:21px;font-weight:750;margin:3px 0 5px}.sub{color:var(--muted);font-size:13px}
+.search{margin:17px 0;background:white;border:1px solid var(--line);border-radius:14px;padding:13px;color:#87958e}
+.section{font-size:17px;font-weight:750;margin:23px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.card{background:white;border:1px solid var(--line);border-radius:17px;padding:15px;min-height:115px;cursor:pointer;text-align:left;color:inherit}
+.card:active{transform:scale(.985)}.emoji{font-size:25px}.ct{font-weight:700;margin-top:8px}.cd{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.4}
+.banner{background:var(--mint);border-radius:17px;padding:16px;margin-top:17px}.banner strong{display:block;margin-bottom:5px}.banner p{font-size:13px;color:#49665b;margin:0;line-height:1.5}
+.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:16px;margin:12px 0}
+button,.btn{background:var(--green);color:white;border:0;border-radius:12px;padding:11px 14px;font-weight:650;cursor:pointer}
+.secondary{background:var(--mint);color:var(--green)}input,textarea,select{width:100%;border:1px solid var(--line);border-radius:11px;padding:12px;font:inherit;margin:7px 0 12px;background:white;color:var(--ink)}
+textarea{min-height:105px;resize:vertical}.muted{color:var(--muted);font-size:13px;line-height:1.5}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.item{padding:13px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
+nav{position:fixed;bottom:0;left:0;right:0;background:#ffffffef;backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 3px calc(8px + env(safe-area-inset-bottom));z-index:5}
+nav button{background:transparent;color:var(--muted);padding:6px 3px;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:52px}
+nav button.active{color:var(--green);font-weight:800}nav span{font-size:19px}
+.hidden{display:none}.tagline{font-size:12px;color:var(--muted)}.option{display:block;padding:10px;border:1px solid var(--line);border-radius:10px;margin:7px 0;cursor:pointer}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="top"><div><div class="brand">🌿 Naturopedia AI</div><div class="tag">Your Complete BNYS Learning Companion</div></div><div class="pill">Student learning space</div></div></header>
+<main id="app">
+<section id="home">
+<div class="hello">Welcome to your learning space</div><div class="sub">Learn at your own pace. Your journey, your choice.</div>
+<div class="search" onclick="show('learn')">🔎 Search subjects, topics, diagrams and questions</div>
+<div class="section">Explore Naturopedia</div>
+<div class="grid">
+<button class="card" onclick="show('learn')"><div class="emoji">📚</div><div class="ct">Learn</div><div class="cd">Read, watch, listen and explore BNYS subjects</div></button>
+<button class="card" onclick="show('ask')"><div class="emoji">💬</div><div class="ct">Ask AI</div><div class="cd">Ask questions in English, Telugu or Hindi</div></button>
+<button class="card" onclick="show('lab')"><div class="emoji">🧪</div><div class="ct">Practical Lab</div><div class="cd">Demonstrations, procedures and viva practice</div></button>
+<button class="card" onclick="show('exam')"><div class="emoji">📝</div><div class="ct">Exam Centre</div><div class="cd">MCQs, written practice and mock papers</div></button>
+<button class="card" onclick="show('study')"><div class="emoji">🎓</div><div class="ct">My Study</div><div class="cd">Notes, bookmarks and learning progress</div></button>
+<button class="card" onclick="show('profile')"><div class="emoji">⚙️</div><div class="ct">Preferences</div><div class="cd">Language, narration and app settings</div></button>
+</div>
+<div class="banner"><strong>🌱 Learning without pressure</strong><p>Tests are optional. You can learn through lessons, or use the Exam Centre independently—even if you studied from another source.</p></div>
+<div class="section">Your learning, your way</div><div class="panel"><strong>Pick up whenever you're ready</strong><p class="muted">Your syllabus and progress tools will help you keep track without deadlines or compulsory targets.</p><button onclick="show('learn')">Explore subjects</button></div>
+</section>
+<section id="learn" class="hidden"><div class="hello">Learn</div><p class="sub">Explore your BNYS subjects and topics.</p><div class="panel"><strong>Course syllabus</strong><p class="muted">The subject list and units will be added after verifying the applicable CARE College and university curriculum for the 2026–27 batch. We won't label an unverified list as official.</p></div><div class="section">Learning modes</div><div class="grid">
+<div class="card"><div class="emoji">📖</div><div class="ct">Read</div><div class="cd">Simple explanations and key terms</div></div>
+<div class="card"><div class="emoji">🎬</div><div class="ct">Watch</div><div class="cd">Lecturer + realistic 3D animation</div></div>
+<div class="card"><div class="emoji">🎧</div><div class="ct">Listen</div><div class="cd">Male or female narration</div></div>
+<div class="card"><div class="emoji">🫀</div><div class="ct">Diagrams</div><div class="cd">Visuals with clear labels</div></div></div><div class="banner"><strong>Classroom style</strong><p>Friendly, topic-related humour, relatable examples and quick interactions—without distracting from scientific accuracy.</p></div></section>
+<section id="ask" class="hidden"><div class="hello">Ask AI</div><p class="sub">A multilingual study assistant for BNYS learning.</p><div class="panel"><label>Choose language</label><select><option>English</option><option>తెలుగు (Telugu)</option><option>हिन्दी (Hindi)</option></select><label>Your question</label><textarea placeholder="Ask about a BNYS subject or topic..."></textarea><button onclick="alert('The AI tutor will be connected in a later development stage. This prototype does not send your question to an AI service.')">Ask question</button><p class="muted">Prototype preview: live AI responses are not connected yet. Medical and clinical content will be educational and checked against reliable sources.</p></div></section>
+<section id="lab" class="hidden"><div class="hello">Practical Lab</div><p class="sub">Learn practical concepts step by step.</p><div class="panel"><strong>Each practical will include</strong><div class="item">🎯 Aim and learning objectives</div><div class="item">🧰 Apparatus and requirements</div><div class="item">📘 Principle</div><div class="item">🔢 Step-by-step demonstration</div><div class="item">📋 Observations and result</div><div class="item">⚠️ Precautions and viva questions</div><p class="muted">Simulations support learning; they do not replace supervised college practical training or professional instruction.</p></div><button class="secondary" onclick="show('exam')">Go to viva practice</button></section>
+<section id="exam" class="hidden"><div class="hello">Exam Centre</div><p class="sub">Independent practice. No lesson completion required.</p><div class="grid"><button class="card" onclick="mcq()"><div class="emoji">☑️</div><div class="ct">MCQ Practice</div><div class="cd">Basic objective questions</div></button><button class="card" onclick="paper()"><div class="emoji">📄</div><div class="ct">Question Papers</div><div class="cd">University-style practice papers</div></button><button class="card" onclick="written()"><div class="emoji">✍️</div><div class="ct">Written Answers</div><div class="cd">Type in app or write on paper</div></button><button class="card" onclick="alert('Mock examination mode will be added in a later build.')"><div class="emoji">⏱️</div><div class="ct">Mock Exam</div><div class="cd">Timed practice and review</div></button></div><div id="examcontent"></div><p class="muted">Official papers, verified past papers and AI-generated practice papers will be clearly labelled separately.</p></section>
+<section id="study" class="hidden"><div class="hello">My Study</div><p class="sub">Your personal learning space.</p><div class="panel"><strong>My notes</strong><textarea placeholder="Write your own study notes here..."></textarea><button onclick="alert('Saving notes will be enabled when student storage is connected.')">Save note</button></div><div class="panel"><strong>Bookmarks & progress</strong><p class="muted">Save topics and mark them complete whenever you choose. No compulsory targets or streak pressure.</p></div><div class="panel"><strong>Offline materials</strong><p class="muted">Downloadable notes, diagrams and lessons will be added where licensing and storage allow.</p></div></section>
+<section id="profile" class="hidden"><div class="hello">Profile & Preferences</div><div class="panel"><label>Preferred explanation language</label><select><option>English + Telugu</option><option>English + Hindi</option><option>English only</option><option>Telugu</option><option>Hindi</option></select><label>Narration preference</label><select><option>Both male and female voices</option><option>Female voice</option><option>Male voice</option><option>Text only</option></select><label>Student access</label><p class="muted">Browse core learning without signing in. An optional account can later save progress across devices.</p></div><div class="panel"><strong>About Naturopedia AI</strong><p class="muted">A BNYS learning companion. Core learning is planned to be free for students. AI, voice and video features will be designed with sustainable usage limits rather than promising unlimited free generation.</p></div></section>
+</main>
+<nav>
+<button class="active" data-page="home" onclick="show('home')"><span>⌂</span>Home</button>
+<button data-page="learn" onclick="show('learn')"><span>📚</span>Learn</button>
+<button data-page="ask" onclick="show('ask')"><span>💬</span>Ask AI</button>
+<button data-page="exam" onclick="show('exam')"><span>📝</span>Exam</button>
+<button data-page="study" onclick="show('study')"><span>🎓</span>My Study</button>
+</nav>
+<script>
+function show(id){document.querySelectorAll('main>section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo(0,0)}
+function mcq(){document.getElementById('examcontent').innerHTML='<div class="panel"><strong>Sample MCQ · Biology</strong><p>Which organ pumps blood throughout the human body?</p><label class="option"><input type="radio" name="q" value="A" style="width:auto"> A. Lungs</label><label class="option"><input type="radio" name="q" value="B" style="width:auto"> B. Heart</label><label class="option"><input type="radio" name="q" value="C" style="width:auto"> C. Kidney</label><button onclick="grade()">Check answer</button><p id="feedback" class="muted"></p></div>'}
+function grade(){let v=document.querySelector('input[name=q]:checked');document.getElementById('feedback').textContent=!v?'Choose an answer first.':v.value==='B'?'Correct! The heart pumps blood throughout the body.':'Not quite. Review the function of the heart and try again.'}
+function paper(){document.getElementById('examcontent').innerHTML='<div class="panel"><strong>Practice question paper preview</strong><p class="muted">A subject-wise paper will contain short-answer and long-answer questions, marks and suggested time. This sample is illustrative, not an official university paper.</p><ol><li>Define anatomy. (2 marks)</li><li>Write a short note on body cavities. (5 marks)</li><li>Explain the levels of structural organisation. (10 marks)</li></ol></div>'}
+function written(){document.getElementById('examcontent').innerHTML='<div class="panel"><strong>Written answer practice</strong><p class="muted">You may type your answer here, or use the question paper and write in your notebook.</p><textarea placeholder="Type your answer..."></textarea><button onclick="alert(\'Answer evaluation will be connected in a later development stage.\')">Submit for review</button></div>'}
+</script>
+</body></html>
